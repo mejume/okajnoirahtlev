@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🜏 Veltharion — The Sealed Tongue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#080808;--surface:#0e0e0e;--border:#2a2010;--gold:#c9a84c;--gold-dim:#7a6030;--gold-bright:#f0cc70;--ember:#e85d20;--ash:#3a3428;--text:#d4c9a8;--text-dim:#6e6455}
+    html,body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif;font-weight:300;font-size:17px;line-height:1.7}
+    body{background-image:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,168,76,.07) 0%,transparent 70%)}
+    .container{max-width:720px;margin:0 auto;padding:3rem 2rem 5rem}
+    header{text-align:center;margin-bottom:2.8rem;padding-bottom:2rem;border-bottom:1px solid var(--border);position:relative}
+    header::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .sigil{font-size:2.8rem;margin-bottom:.4rem;animation:pulse 4s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(201,168,76,.5))}
+    @keyframes pulse{0%,100%{opacity:.8;filter:drop-shadow(0 0 8px rgba(201,168,76,.4))}50%{opacity:1;filter:drop-shadow(0 0 22px rgba(201,168,76,.9))}}
+    h1{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;color:var(--gold-bright);letter-spacing:.08em;text-shadow:0 0 30px rgba(201,168,76,.4);margin-bottom:.4rem}
+    .subtitle{font-style:italic;color:var(--text-dim);font-size:.95rem;letter-spacing:.06em}
+    .mode-tabs{display:flex;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+    .tab{flex:1;padding:.8rem 1rem;background:transparent;border:none;border-right:1px solid var(--border);color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+    .tab:last-child{border-right:none}
+    .tab:hover{color:var(--gold);background:rgba(201,168,76,.04)}
+    .tab.active{background:rgba(201,168,76,.09);color:var(--gold-bright);border-bottom:2px solid var(--gold)}
+    .auth-box{background:rgba(201,168,76,.03);border:1px solid var(--border);border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+    .auth-label{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+    .auth-label::before{content:'⬡';color:var(--gold-dim)}
+    .auth-row{display:flex;gap:.75rem}
+    input[type=text]{flex:1;background:var(--surface);border:1px solid var(--ash);border-radius:3px;padding:.65rem 1rem;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+    input[type=text]:focus{border-color:var(--gold-dim);box-shadow:0 0 0 2px rgba(201,168,76,.08)}
+    input[type=text]::placeholder{color:var(--text-dim);opacity:.5}
+    .btn-verify{padding:.65rem 1.25rem;background:transparent;border:1px solid var(--gold-dim);border-radius:3px;color:var(--gold);font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .btn-verify:hover{background:rgba(201,168,76,.08);border-color:var(--gold);box-shadow:0 0 12px rgba(201,168,76,.15)}
+    .auth-status{margin-top:.6rem;font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.08em;min-height:1.2em}
+    .auth-status.hint{color:var(--text-dim)}
+    .auth-status.granted{color:#6dbf8a}
+    .auth-status.denied{color:var(--ember)}
+    .field-block{margin-bottom:1.5rem}
+    .field-label{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+    .field-label::before{content:'◈';color:var(--gold-dim);font-size:.7rem}
+    .input-wrap{position:relative}
+    textarea{width:100%;background:var(--surface);border:1px solid var(--ash);border-radius:3px;padding:1rem 1.1rem;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:.85rem;line-height:1.65;outline:none;resize:vertical;min-height:150px;transition:border-color .2s,box-shadow .2s}
+    textarea:focus{border-color:var(--gold-dim);box-shadow:0 0 0 2px rgba(201,168,76,.08)}
+    textarea::placeholder{color:var(--text-dim);opacity:.4}
+    textarea:disabled{opacity:.35;cursor:not-allowed}
+    .lock-overlay{position:absolute;inset:0;background:rgba(8,8,8,.65);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono',monospace;font-size:.78rem;color:var(--text-dim);letter-spacing:.1em;backdrop-filter:blur(2px);pointer-events:none;transition:opacity .3s}
+    .lock-overlay.open{opacity:0}
+    .btn-cast{width:100%;padding:.95rem;background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.05));border:1px solid var(--gold-dim);border-radius:3px;color:var(--gold-bright);font-family:'Cinzel Decorative',serif;font-size:.85rem;letter-spacing:.14em;cursor:pointer;transition:all .25s;margin-bottom:1.5rem}
+    .btn-cast:hover:not(:disabled){border-color:var(--gold);box-shadow:0 0 24px rgba(201,168,76,.22);color:#fff8e1}
+    .btn-cast:disabled{opacity:.3;cursor:not-allowed}
+    .output-block{background:rgba(201,168,76,.03);border:1px solid var(--border);border-radius:4px;padding:1.5rem;min-height:90px;position:relative;transition:all .3s}
+    .output-block.has-content{border-color:var(--gold-dim);box-shadow:0 0 24px rgba(201,168,76,.07)}
+    .output-text{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--gold-bright);line-height:1.85;white-space:pre-wrap}
+    .output-placeholder{color:var(--text-dim);font-style:italic;font-size:.9rem;opacity:.45}
+    .copy-btn{position:absolute;top:.75rem;right:.75rem;background:transparent;border:1px solid var(--ash);border-radius:3px;padding:.3rem .65rem;color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:none}
+    .copy-btn:hover{color:var(--gold);border-color:var(--gold-dim)}
+    .output-block.has-content .copy-btn{display:block}
+    .spinner{display:none;width:18px;height:18px;border:2px solid var(--ash);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;margin:.5rem auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .error-text{color:var(--ember)!important;font-style:normal!important}
+    .divider{border:none;border-top:1px solid var(--border);margin:2.5rem 0;position:relative}
+    .divider::after{content:'🜏';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 .75rem;color:var(--gold-dim);font-size:.85rem}
+    footer{text-align:center;color:var(--text-dim);font-size:.8rem;font-style:italic;letter-spacing:.06em;opacity:.45}
+    @keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .revealed{animation:reveal .35s ease forwards}
+    .note{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--text-dim);margin-top:.5rem;letter-spacing:.04em;opacity:.7}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="sigil">🜏</div>
+    <h1>Veltharion</h1>
+    <p class="subtitle">The Sealed Tongue — Encoder &amp; Decoder</p>
+  </header>
+
+  <div class="mode-tabs">
+    <button class="tab active" id="tab-decode" onclick="setMode('decode')">Decode</button>
+    <button class="tab" id="tab-encode" onclick="setMode('encode')">Encode</button>
+  </div>
+
+  <div class="auth-box">
+    <div class="auth-label">Identity Verification</div>
+    <div class="auth-row">
+      <input type="text" id="auth-input" placeholder="Enter your code"/>
+      <button class="btn-verify" onclick="verifyAuth()">Verify</button>
+    </div>
+    <div class="auth-status hint" id="auth-status">Authorised users only.</div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label" id="input-label">Encoded Message</div>
+    <div class="input-wrap">
+      <textarea id="input-text" rows="6" placeholder="Paste encoded Veltharion message here…" disabled></textarea>
+      <div class="lock-overlay" id="lock-overlay">⬡ Verify identity to unlock</div>
+    </div>
+  </div>
+
+  <button class="btn-cast" id="cast-btn" onclick="processMessage()" disabled>✦ Cast the Seal ✦</button>
+
+  <div class="field-block">
+    <div class="field-label" id="output-label">Decoded in English</div>
+    <div class="output-block" id="output-block">
+      <div class="spinner" id="spinner"></div>
+      <div class="output-placeholder" id="output-placeholder">Awaiting transmission…</div>
+      <div class="output-text" id="output-text" style="display:none"></div>
+      <button class="copy-btn" onclick="copyOutput()">Copy</button>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+  <footer>For two eyes only &nbsp;·&nbsp; Veltharion Protocol &nbsp;·&nbsp; 🜏</footer>
+</div>
+<script>
+const CONCEPT_WORDS={'Nûveth':'I','Sorvael':'you','Thrûm':'yes','Yxæl':'no','Velthis':'knowledge','Orvûn':'secret','Kæssûl':'danger','Mivæth':'trust','Dûroval':'message','Phælin':'meeting','Zolvær':'time','Thûris':'now','Rûvael':'help','Æthmir':'safe','Gwolvyn':'false','Solvær':'truth','Nyxûl':'beware','Vælthir':'friend','Drûkæl':'enemy','Mûrveth':'understand','Qælvos':'listen','Ixolvyn':'forget','Dûrveth':'remember','Thærvul':'come','Sylvûn':'leave','Bolvær':'soon','Xûveth':'later','Phûrith':'here','Kolvær':'there','Zûrvael':'why','Molveth':'what'};
+const LETTER_MAP={'ov':'a','ix':'e','ul':'i','æn':'o','ey':'u','ryn':'b','thæ':'c','vos':'d','qyl':'f','mrû':'g','zel':'h','pwi':'j','dûn':'k','fær':'l','siv':'m','olv':'n','bæt':'p','xiv':'q','uth':'r','kæl':'s','nyv':'t','gûr':'v','jem':'w','zûl':'x','phæ':'y','wrû':'z'};
+const REV={};for(const[k,v]of Object.entries(LETTER_MAP))REV[v]=k;
+const NUM_WORDS=['zero','one','two','three','four','five','six','seven','eight','nine'];
+const NUM_MAP={zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9'};
+const SENT={'::?':'?','::!':'!','::':'.', ':':','};
+
+// ── AUTH ──────────────────────────────────────────────────────────────────────
+let authorised=false;
+function getExpectedCode(){
+  const now=new Date();
+  const y=new Date(now);y.setDate(y.getDate()-1);
+  const s=String(y.getDate()).padStart(2,'0')+String(y.getMonth()+1).padStart(2,'0')+String(y.getFullYear());
+  const base=s.split('').reduce((a,c)=>a+parseInt(c),0)*3-7;
+  return base+now.getHours();
+}
+function verifyAuth(){
+  const raw=document.getElementById('auth-input').value.trim();
+  const status=document.getElementById('auth-status');
+  const m=raw.match(/^(\d+)$/);
+  if(!m){status.className='auth-status denied';status.textContent='✗ Invalid format.';return;}
+  if(parseInt(m[1])===getExpectedCode()){
+    authorised=true;
+    status.className='auth-status granted';
+    status.textContent='✓ Identity confirmed. The seal is open.';
+    document.getElementById('input-text').disabled=false;
+    document.getElementById('lock-overlay').classList.add('open');
+    document.getElementById('cast-btn').disabled=false;
+  } else {
+    status.className='auth-status denied';
+    status.textContent='✗ Code refused. The seal holds.';
+  }
+}
+document.getElementById('auth-input').addEventListener('keydown',e=>{if(e.key==='Enter')verifyAuth();});
+
+// ── MODE ──────────────────────────────────────────────────────────────────────
+let currentMode='decode';
+function setMode(mode){
+  currentMode=mode;
+  document.getElementById('tab-decode').classList.toggle('active',mode==='decode');
+  document.getElementById('tab-encode').classList.toggle('active',mode==='encode');
+  document.getElementById('input-label').textContent=mode==='decode'?'Encoded Message':'Plain English Message';
+  document.getElementById('output-label').textContent=mode==='decode'?'Decoded in English':'Encoded in Veltharion';
+  document.getElementById('input-text').placeholder=mode==='decode'?'Paste encoded Veltharion message here…':'Type your plain English message here…';
+  clearOutput();
+}
+
+// ── ENCODE ────────────────────────────────────────────────────────────────────
+// Words separated by |, letter codes within a word by ~, apostrophe=~APO~, decimal point=::.
+function encode(text){
+  const tokens=[];
+  for(const word of text.split(/\s+/)){
+    if(!word)continue;
+    const m=word.match(/^(.*?)([.,!?]*)$/);
+    const clean=m[1],punct=m[2];
+    const ck=Object.keys(CONCEPT_WORDS).find(k=>k.toLowerCase()===clean.toLowerCase());
+    if(ck){tokens.push(ck);}
+    else if(/^[\d.]+$/.test(clean)){
+      for(const ch of clean){
+        if(ch==='.')tokens.push('::.');
+        else tokens.push(NUM_WORDS[parseInt(ch)].split('').map(nc=>REV[nc]||nc).join('~'));
+      }
+    } else {
+      const isCap=/^[A-Z]/.test(clean);
+      const token=clean.toLowerCase().split("'").map(p=>p.split('').map(ch=>REV[ch]||ch).join('~')).join('~APO~');
+      tokens.push(isCap?'Ʃ'+token:token);
+    }
+    for(const p of punct){
+      if(p==='.')tokens.push('::');else if(p==='?')tokens.push('::?');
+      else if(p==='!')tokens.push('::!');else if(p===',')tokens.push(':');
+    }
+  }
+  return tokens.join('|');
+}
+
+// ── DECODE ────────────────────────────────────────────────────────────────────
+function decodeWordToken(t){
+  let cap=false;
+  if(t.startsWith('Ʃ')){cap=true;t=t.slice(1);}
+  const word=t.split('~APO~').map(seg=>seg.split('~').filter(Boolean).map(c=>LETTER_MAP[c]!==undefined?LETTER_MAP[c]:c).join('')).join("'");
+  return cap&&word?word[0].toUpperCase()+word.slice(1):word;
+}
+
+function decode(raw){
+  const tokens=raw.split('|').map(s=>s.trim()).filter(Boolean);
+  let out='',prevDigit=false,spaceNext=false;
+
+  function addWord(w){
+    if(out&&spaceNext)out+=' ';
+    else if(out&&!/[\s.,?!]$/.test(out))out+=' ';
+    out+=w;spaceNext=false;
+  }
+
+  for(const token of tokens){
+    if(SENT[token]!==undefined){out+=SENT[token];prevDigit=false;spaceNext=true;continue;}
+    if(token==='::.'){out+='.';continue;}
+    if(/^[Vv]el-\d+$/.test(token)){addWord('[identity confirmed]');prevDigit=false;continue;}
+    const ck=Object.keys(CONCEPT_WORDS).find(k=>k===token||k.toLowerCase()===token.toLowerCase());
+    if(ck){addWord(CONCEPT_WORDS[ck]);prevDigit=false;continue;}
+    const word=decodeWordToken(token);
+    const digit=NUM_MAP[word.toLowerCase()];
+    if(digit!==undefined){
+      if(prevDigit||out.endsWith('.'))out+=digit;
+      else addWord(digit);
+      prevDigit=true;continue;
+    }
+    prevDigit=false;addWord(word);
+  }
+  return out.trim()||'[Could not decode — check message format]';
+}
+
+// ── UI ────────────────────────────────────────────────────────────────────────
+function clearOutput(){
+  document.getElementById('output-block').classList.remove('has-content');
+  const ot=document.getElementById('output-text');
+  ot.style.display='none';ot.classList.remove('error-text','revealed');
+  const ph=document.getElementById('output-placeholder');
+  ph.style.display='block';ph.textContent='Awaiting transmission…';
+  document.getElementById('spinner').style.display='none';
+}
+
+function processMessage(){
+  if(!authorised)return;
+  const input=document.getElementById('input-text').value.trim();
+  if(!input)return;
+  const spinner=document.getElementById('spinner');
+  const ph=document.getElementById('output-placeholder');
+  const ot=document.getElementById('output-text');
+  const ob=document.getElementById('output-block');
+  spinner.style.display='block';ph.style.display='none';
+  ot.style.display='none';ob.classList.remove('has-content');
+  setTimeout(()=>{
+    let result;
+    try{result=currentMode==='decode'?decode(input):encode(input);}
+    catch(e){result='[Error processing message]';}
+    spinner.style.display='none';
+    ot.textContent=result;ot.style.display='block';
+    ot.classList.remove('revealed','error-text');
+    void ot.offsetWidth;ot.classList.add('revealed');
+    if(result.startsWith('['))ot.classList.add('error-text');
+    ob.classList.add('has-content');
+  },500);
+}
+
+function copyOutput(){
+  navigator.clipboard.writeText(document.getElementById('output-text').textContent).then(()=>{
+    const b=document.querySelector('.copy-btn');
+    b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500);
+  });
+}
+
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')processMessage();});
+</script>
+</body>
+</html>
